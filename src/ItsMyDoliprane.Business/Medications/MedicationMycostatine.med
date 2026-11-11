@@ -1,0 +1,15 @@
+MEDICAMENT Mycostatine
+  POSOLOGIE Enfant SUR 24h
+    ATTENDRE APRES Diosmectite
+      0-2 : Non
+      2+ : Oui
+    ATTENDRE APRES GavisconNourrissons
+      0-2 : Non
+      2+ : Oui
+    ATTENDRE APRES Mycostatine
+      0-4 : Non
+      4+ : Oui
+    PRISE Mycostatine
+      0-4 : Oui
+      4+ : Non
+FIN

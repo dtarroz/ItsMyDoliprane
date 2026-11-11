@@ -3,6 +3,9 @@ MEDICAMENT GavisconNourrissons
     ATTENDRE APRES Diosmectite
       0-2 : Non
       2+ : Oui
+    ATTENDRE APRES Mycostatine
+      0-2 : Non
+      2+ : Oui
     ATTENDRE APRES Doliprane
       0-2 : Non
       2+ : Oui
