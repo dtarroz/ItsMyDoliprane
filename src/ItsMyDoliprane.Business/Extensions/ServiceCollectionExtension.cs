@@ -20,5 +20,6 @@ public static class ServiceCollectionExtension
         serviceCollection.AddTransient<MedicationProgestan>();
         serviceCollection.AddTransient<MedicationGavisconNourrissons>();
         serviceCollection.AddTransient<MedicationMacrogol>();
+        serviceCollection.AddTransient<MedicationMycostatine>();
     }
 }

@@ -18,5 +18,6 @@ public enum DrugId
     AspegicNourrissons = 14,
     Progestan = 15,
     GavisconNourrissons = 16,
-    Macrogol = 17
+    Macrogol = 17,
+    Mycostatine = 18
 }
