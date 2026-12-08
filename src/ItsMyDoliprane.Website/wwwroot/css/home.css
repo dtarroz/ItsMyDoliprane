@@ -114,7 +114,7 @@ select {
     width: 100%;
     background-color: white;
     color: black;
-    height: 30px;
+    height: 31px;
     border-radius: 3px;
     /* iOS 15+ cache la flèche native quand des styles custom sont appliqués.
        On la masque explicitement et on ajoute une flèche custom. */
