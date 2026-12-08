@@ -4,7 +4,8 @@ public class HomeViewModel
 {
     public int PersonId { get; set; }
     public Dictionary<int, string> Persons { get; set; } = null!;
-    public Dictionary<int, string> Drugs { get; set; } = null!;
+    public List<KeyValuePair<int, string>> Drugs { get; set; } = null!;
+    //public Dictionary<int, bool> DrugCanNotBeTaken { get; set; } = null!;
     public List<TimeProgressBar> TimeProgressBars { get; set; } = null!;
     public List<MedicationViewModel> Medications { get; set; } = null!;
 }

@@ -40,8 +40,14 @@ public class HomeController : Controller
         return _persons.FirstOrDefault(p => p.Id == personId) != null;
     }
 
-    private Dictionary<int, string> GetListDrugs(int personId) {
-        return _drugs.Where(drug => drug.Visible && IsDrugAllowForPerson(drug, personId)).ToDictionary(p => p.Id, p => p.Name);
+    private List<KeyValuePair<int, string>> GetListDrugs(int personId) {
+        Dictionary<int, DateTime> lastUseByDrug = _useMedications.GetLastMedicationDatePerDrug(personId);
+        return _drugs
+            .Where(drug => drug.Visible && IsDrugAllowForPerson(drug, personId))
+            .OrderByDescending(drug => lastUseByDrug.TryGetValue(drug.Id, out DateTime lastUse) ? lastUse : DateTime.MinValue)
+            .ThenBy(drug => drug.Name, StringComparer.OrdinalIgnoreCase)
+            .Select(drug => new KeyValuePair<int, string>(drug.Id, drug.Name))
+            .ToList();
     }
 
     private bool IsDrugAllowForPerson(DrugId? drugId, int personId) {

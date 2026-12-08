@@ -58,4 +58,24 @@ public class MedicationRepository : AbstractRepository
         command.Parameters.AddWithValue("$medicationId", medicationId);
         command.ExecuteNonQuery();
     }
+
+    /// <summary>
+    /// Returns the last usage date per drug for a given person (DrugId → DateTime).
+    /// Only drugs that have been taken at least once are present in the dictionary.
+    /// </summary>
+    public Dictionary<int, DateTime> GetLastMedicationDatePerDrug(int personId) {
+        using SqliteConnection connection = CreateConnectionAndOpen();
+        using SqliteCommand command = connection.CreateCommand();
+        Dictionary<int, DateTime> lastDates = new Dictionary<int, DateTime>();
+        command.CommandText = @"SELECT DRUG_PKEY, DATETIME(MAX(DATE), 'unixepoch')
+                                FROM MEDICATION
+                                WHERE PERSON_PKEY = $personId
+                                GROUP BY DRUG_PKEY";
+        command.Parameters.Clear();
+        command.Parameters.AddWithValue("$personId", personId);
+        using SqliteDataReader reader = command.ExecuteReader();
+        while (reader.Read())
+            lastDates.Add(reader.GetInt32(0), reader.GetDateTime(1));
+        return lastDates;
+    }
 }

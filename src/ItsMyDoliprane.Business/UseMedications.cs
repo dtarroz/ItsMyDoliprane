@@ -86,4 +86,12 @@ public class UseMedications
     public void Delete(int medicationId) {
         _medicationRepository.Delete(medicationId);
     }
+
+    /// <summary>
+    /// Returns the last usage date per drug for a given person (DrugId → DateTime).
+    /// Only drugs that have been taken at least once are present in the dictionary.
+    /// </summary>
+    public Dictionary<int, DateTime> GetLastMedicationDatePerDrug(int personId) {
+        return _medicationRepository.GetLastMedicationDatePerDrug(personId);
+    }
 }
