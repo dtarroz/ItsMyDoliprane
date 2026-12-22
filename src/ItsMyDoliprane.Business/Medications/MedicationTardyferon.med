@@ -1,9 +1,6 @@
 MEDICAMENT Tardyferon
   POSOLOGIE Adulte SUR 20h
-    ATTENDRE APRES Smecta
-      0-2 : Non
-      2+ : Oui
-    ATTENDRE APRES Antibiotique
+    ATTENDRE APRES Diosmectite
       0-2 : Non
       2+ : Oui
     PRISE Tardyferon
