@@ -19,5 +19,6 @@ public enum DrugId
     Progestan = 15,
     GavisconNourrissons = 16,
     Macrogol = 17,
-    Mycostatine = 18
+    Mycostatine = 18,
+    Tardyferon = 19
 }

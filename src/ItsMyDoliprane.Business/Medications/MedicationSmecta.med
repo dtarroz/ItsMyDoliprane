@@ -42,6 +42,9 @@ MEDICAMENT Smecta
     ATTENDRE APRES Progestan
       0-2 : Non
       2+ : Oui
+    ATTENDRE APRES Tardyferon
+      0-2 : Non
+      2+ : Oui
     PRISE Diosmectite
       0-4 : Oui
       4+ : Non

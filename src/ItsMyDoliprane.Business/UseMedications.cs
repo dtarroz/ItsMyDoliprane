@@ -1,4 +1,4 @@
-﻿using ItsMyDoliprane.Business.Medications;
+using ItsMyDoliprane.Business.Medications;
 using ItsMyDoliprane.Business.Models;
 using ItsMyDoliprane.Repository;
 using ItsMyDoliprane.Repository.Models;
@@ -23,6 +23,7 @@ public class UseMedications
     private readonly MedicationGavisconNourrissons _medicationGavisconNourrissons;
     private readonly MedicationMacrogol _medicationMacrogol;
     private readonly MedicationMycostatine _medicationMycostatine;
+    private readonly MedicationTardyferon _medicationTardyferon;
 
     public UseMedications(MedicationRepository medicationRepository, MedicationDoliprane medicationDoliprane,
                           MedicationHumex medicationHumex, MedicationAntibiotique medicationAntibiotique, MedicationSmecta medicationSmecta,
@@ -31,7 +32,8 @@ public class UseMedications
                           MedicationImmodiumCaps medicationImmodiumCaps, MedicationProvames medicationProvames,
                           MedicationAspegicNourrissons medicationAspegicNourrissons, MedicationProgestan medicationProgestan,
                           MedicationGavisconNourrissons medicationGavisconNourrissons, MedicationMacrogol medicationMacrogol,
-                          MedicationMycostatine medicationMycostatine) {
+                          MedicationMycostatine medicationMycostatine,
+                          MedicationTardyferon medicationTardyferon) {
         _medicationRepository = medicationRepository;
         _medicationDoliprane = medicationDoliprane;
         _medicationHumex = medicationHumex;
@@ -48,6 +50,7 @@ public class UseMedications
         _medicationGavisconNourrissons = medicationGavisconNourrissons;
         _medicationMacrogol = medicationMacrogol;
         _medicationMycostatine = medicationMycostatine;
+        _medicationTardyferon = medicationTardyferon;
     }
 
     public List<Medication> GetMedicationsSinceDate(int personId, DateTime date) {
@@ -79,7 +82,8 @@ public class UseMedications
             _medicationProgestan.GetMedicationState(medications, isAdult),
             _medicationGavisconNourrissons.GetMedicationState(medications, isAdult),
             _medicationMacrogol.GetMedicationState(medications, isAdult),
-            _medicationMycostatine.GetMedicationState(medications, isAdult)
+            _medicationMycostatine.GetMedicationState(medications, isAdult),
+            _medicationTardyferon.GetMedicationState(medications, isAdult)
         };
     }
 

@@ -12,6 +12,9 @@ MEDICAMENT Antibiotique
       3+ : Oui
     ATTENDRE APRES Loperamide
       0+ : Non
+    ATTENDRE APRES Tardyferon
+      0-2 : Non
+      2+ : Oui
     PRISE Antibiotique
       0-3 : Oui
       3+ : Non
