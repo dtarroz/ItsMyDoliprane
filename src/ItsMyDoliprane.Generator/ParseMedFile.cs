@@ -69,7 +69,7 @@ namespace ItsMyDoliprane.Generator
         }
 
         private static FilePosologie ExtractPosologie(string line) {
-            var match = Regex.Match(line, @"^POSOLOGIE\s+(Adulte|Enfant)\s+SUR\s+(20|24)h$");
+            var match = Regex.Match(line, @"^POSOLOGIE\s+(Adulte|Enfant|Bebe)\s+SUR\s+(20|24)h$");
             if (match.Success)
                 return new FilePosologie {
                     Categorie = match.Groups[1].Value,

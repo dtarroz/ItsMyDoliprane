@@ -65,25 +65,25 @@ public class UseMedications
         _medicationRepository.Add(newMedication);
     }
 
-    public List<MedicationState> GetMedicationsStates(int personId, bool isAdult) {
+    public List<MedicationState> GetMedicationsStates(int personId, bool isAdult, bool isBaby) {
         List<Medication> medications = GetMedicationsSinceDate(personId, DateTime.Now.AddDays(-1));
         return new List<MedicationState> {
-            _medicationAllDrug.GetMedicationState(medications, isAdult),
-            _medicationDoliprane.GetMedicationState(medications, isAdult),
-            _medicationIbuprofene.GetMedicationState(medications, isAdult),
-            _medicationHumex.GetMedicationState(medications, isAdult),
-            _medicationAntibiotique.GetMedicationState(medications, isAdult),
-            _medicationSmecta.GetMedicationState(medications, isAdult),
-            _medicationTopalgic.GetMedicationState(medications, isAdult),
-            _medicationProbiotique.GetMedicationState(medications, isAdult),
-            _medicationImmodiumCaps.GetMedicationState(medications, isAdult),
-            _medicationProvames.GetMedicationState(medications, isAdult),
-            _medicationAspegicNourrissons.GetMedicationState(medications, isAdult),
-            _medicationProgestan.GetMedicationState(medications, isAdult),
-            _medicationGavisconNourrissons.GetMedicationState(medications, isAdult),
-            _medicationMacrogol.GetMedicationState(medications, isAdult),
-            _medicationMycostatine.GetMedicationState(medications, isAdult),
-            _medicationTardyferon.GetMedicationState(medications, isAdult)
+            _medicationAllDrug.GetMedicationState(medications, isAdult, isBaby),
+            _medicationDoliprane.GetMedicationState(medications, isAdult, isBaby),
+            _medicationIbuprofene.GetMedicationState(medications, isAdult, isBaby),
+            _medicationHumex.GetMedicationState(medications, isAdult, isBaby),
+            _medicationAntibiotique.GetMedicationState(medications, isAdult, isBaby),
+            _medicationSmecta.GetMedicationState(medications, isAdult, isBaby),
+            _medicationTopalgic.GetMedicationState(medications, isAdult, isBaby),
+            _medicationProbiotique.GetMedicationState(medications, isAdult, isBaby),
+            _medicationImmodiumCaps.GetMedicationState(medications, isAdult, isBaby),
+            _medicationProvames.GetMedicationState(medications, isAdult, isBaby),
+            _medicationAspegicNourrissons.GetMedicationState(medications, isAdult, isBaby),
+            _medicationProgestan.GetMedicationState(medications, isAdult, isBaby),
+            _medicationGavisconNourrissons.GetMedicationState(medications, isAdult, isBaby),
+            _medicationMacrogol.GetMedicationState(medications, isAdult, isBaby),
+            _medicationMycostatine.GetMedicationState(medications, isAdult, isBaby),
+            _medicationTardyferon.GetMedicationState(medications, isAdult, isBaby)
         };
     }
 

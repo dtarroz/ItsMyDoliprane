@@ -16,7 +16,7 @@ public class MedicationHumex_Tests
     public void GetMedicationState_Empty() {
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(new List<Medication>(), true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(new List<Medication>(), true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -49,7 +49,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -118,7 +118,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -187,7 +187,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -267,7 +267,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -347,7 +347,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -438,7 +438,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -529,7 +529,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -598,7 +598,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -667,7 +667,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -747,7 +747,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -827,7 +827,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -918,7 +918,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -1009,7 +1009,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -1080,7 +1080,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -1156,7 +1156,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -1258,7 +1258,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -1350,7 +1350,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -1460,7 +1460,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -1563,7 +1563,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -1645,7 +1645,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -1726,7 +1726,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -1818,7 +1818,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -1922,7 +1922,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -2025,7 +2025,7 @@ public class MedicationHumex_Tests
                             });
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -2091,7 +2091,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -2157,7 +2157,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -2245,7 +2245,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -2322,7 +2322,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -2421,7 +2421,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -2509,7 +2509,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -2542,7 +2542,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -2575,7 +2575,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -2608,7 +2608,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -2641,7 +2641,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medicationHumex = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true);
+        MedicationState medicationState = medicationHumex.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -2687,7 +2687,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medication = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -2717,7 +2717,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medication = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -2758,7 +2758,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medication = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -2799,7 +2799,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medication = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -2829,7 +2829,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medication = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -2870,7 +2870,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medication = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -2911,7 +2911,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medication = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -2941,7 +2941,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medication = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -2982,7 +2982,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medication = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -3023,7 +3023,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medication = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -3064,7 +3064,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medication = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -3105,7 +3105,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medication = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);
@@ -3146,7 +3146,7 @@ public class MedicationHumex_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationHumex medication = new MedicationHumex(new MedicationAllDrug(drugRepository), drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Humex, medicationState.DrugId);

@@ -10,8 +10,9 @@ $rows.forEach(row => {
         $checkbox.addEventListener('change', () => {
             const forAdult = (row.querySelector<HTMLInputElement>('input[data-field="forAdult"]')?.checked) ?? false;
             const forChild = (row.querySelector<HTMLInputElement>('input[data-field="forChild"]')?.checked) ?? false;
+            const forBaby = (row.querySelector<HTMLInputElement>('input[data-field="forBaby"]')?.checked) ?? false;
 
-            ApiDrug.update({ id: drugId, forAdult, forChild })
+            ApiDrug.update({ id: drugId, forAdult, forChild, forBaby })
                 .catch((_error: string) => {
                     $checkbox.checked = !$checkbox.checked;
                     alert("Erreur lors de la sauvegarde, veuillez réessayer.");

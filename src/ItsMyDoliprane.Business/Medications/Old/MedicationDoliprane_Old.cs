@@ -13,7 +13,7 @@ public class MedicationDoliprane_Old : MedicationDrug
         _medicationAllDrug = medicationAllDrug;
     }
 
-    public override MedicationState GetMedicationState(List<Medication> medications, bool isAdult) {
+    public override MedicationState GetMedicationState(List<Medication> medications, bool isAdult, bool isBaby) {
         Medication? last = GetLastMedication(medications, DrugCompositionId.Paracetamol);
         float? durationSinceLastMedication = GetDurationBetweenDateTime(last?.DateTime, DateTime.Now);
         List<MedicationOpinion> opinions = new List<MedicationOpinion>();
@@ -62,7 +62,7 @@ public class MedicationDoliprane_Old : MedicationDrug
                 }
             }
         }
-        MedicationState medicationStateAllDrug = _medicationAllDrug.GetMedicationState(medications, isAdult);
+        MedicationState medicationStateAllDrug = _medicationAllDrug.GetMedicationState(medications, isAdult, isBaby);
         opinions.Add(medicationStateAllDrug.Opinion);
         if (medicationStateAllDrug.LastMedicationNo != null)
             lastMedicationsNo.Add(medicationStateAllDrug.LastMedicationNo.Value);

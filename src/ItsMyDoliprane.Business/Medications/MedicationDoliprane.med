@@ -35,5 +35,18 @@ MEDICAMENT Doliprane
       0-3 : Non
       3-4 : Avertissement
       4+ : Oui
-      
+
+  POSOLOGIE Bebe SUR 24h
+    PRISE Paracetamol
+      0-3 : Oui
+      4 : Avertissement
+      4+ : Non
+    ATTENDRE APRES Paracetamol
+      0-6 : Non
+      6+ : Oui
+    ATTENDRE APRES Ibuprofene
+      0-3 : Non
+      3-4 : Avertissement
+      4+ : Oui
+
 FIN

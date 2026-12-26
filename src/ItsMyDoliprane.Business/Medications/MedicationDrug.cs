@@ -13,7 +13,7 @@ public abstract class MedicationDrug
         _drugRepository = drugRepository;
     }
 
-    public abstract MedicationState GetMedicationState(List<Medication> medications, bool isAdult);
+    public abstract MedicationState GetMedicationState(List<Medication> medications, bool isAdult, bool isBaby);
 
     protected static int GetDosage(IEnumerable<Medication> medications, DrugCompositionId drugCompositionId) {
         return GetDosage(medications, (int)drugCompositionId);

@@ -18,7 +18,7 @@ public class MedicationIbuprofene_Tests
     public void GetMedicationState_Empty(bool isAdult) {
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(new List<Medication>(), isAdult);
+        MedicationState medicationState = medication.GetMedicationState(new List<Medication>(), isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -48,7 +48,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -73,7 +73,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -98,7 +98,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -129,7 +129,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -160,7 +160,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -197,7 +197,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -234,7 +234,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -277,7 +277,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -320,7 +320,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -356,7 +356,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -386,7 +386,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -422,7 +422,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -458,7 +458,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -494,7 +494,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -524,7 +524,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -560,7 +560,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -596,7 +596,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -632,7 +632,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -662,7 +662,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -698,7 +698,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -734,7 +734,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -770,7 +770,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -808,7 +808,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -846,7 +846,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);
@@ -884,7 +884,7 @@ public class MedicationIbuprofene_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationIbuprofene medication = new MedicationIbuprofene(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Ibuprofene, medicationState.DrugId);

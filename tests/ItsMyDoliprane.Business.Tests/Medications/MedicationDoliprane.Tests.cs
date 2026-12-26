@@ -18,7 +18,7 @@ public class MedicationDoliprane_Tests
     public void GetMedicationState_Empty(bool isAdult) {
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(new List<Medication>(), isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(new List<Medication>(), isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -52,7 +52,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -97,7 +97,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -153,7 +153,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -209,7 +209,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -265,7 +265,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -321,7 +321,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -377,7 +377,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -433,7 +433,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -500,7 +500,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -567,7 +567,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -634,7 +634,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -679,7 +679,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -738,7 +738,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -794,7 +794,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -850,7 +850,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -906,7 +906,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -973,7 +973,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -1018,7 +1018,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -1074,7 +1074,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -1130,7 +1130,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -1197,7 +1197,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medicationDoliprane = new MedicationDoliprane(drugRepository);
-        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medicationDoliprane.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -1242,7 +1242,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medication = new(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -1272,7 +1272,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medication = new(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -1313,7 +1313,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medication = new(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -1354,7 +1354,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medication = new(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -1384,7 +1384,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medication = new(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -1425,7 +1425,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medication = new(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -1466,7 +1466,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medication = new(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -1496,7 +1496,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medication = new(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -1537,7 +1537,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medication = new(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -1579,7 +1579,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medication = new(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -1620,7 +1620,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medication = new(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -1661,7 +1661,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medication = new(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);
@@ -1705,7 +1705,7 @@ public class MedicationDoliprane_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationDoliprane medication = new(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, isAdult);
+        MedicationState medicationState = medication.GetMedicationState(medications, isAdult, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Doliprane, medicationState.DrugId);

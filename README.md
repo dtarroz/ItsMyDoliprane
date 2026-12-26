@@ -110,10 +110,11 @@ Exemple de format :
 ```
 POSOLOGIE Adulte SUR 24h
 POSOLOGIE Enfant SUR 20h
+POSOLOGIE Bebe SUR 24h
 ```
 
 Contraintes :
-- Types possibles : Adulte, Enfant
+- Types possibles : Adulte, Enfant, Bebe
 - Durée possible : 24h ou 20h
 
 _La durée de 20h est utilisée pour les médicaments prescrits en prises réparties par périodes — matin, midi, soir — plutôt qu’à intervalles stricts._

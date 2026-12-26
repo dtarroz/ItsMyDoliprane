@@ -6,5 +6,5 @@ public interface IDrugRepository
 {
     List<Drug> GetDrugs();
     List<MedicationDosage> GetDosages(int drugId);
-    void UpdateDrug(int drugId, bool forAdult, bool forChild);
+    void UpdateDrug(int drugId, bool forAdult, bool forChild, bool forBaby);
 }

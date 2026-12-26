@@ -9,7 +9,7 @@ public class MedicationSmecta_Old : MedicationDrug
 {
     public MedicationSmecta_Old(IDrugRepository drugRepository) : base(drugRepository) { }
     
-    public override MedicationState GetMedicationState(List<Medication> medications, bool isAdult) {
+    public override MedicationState GetMedicationState(List<Medication> medications, bool isAdult, bool isBaby) {
         List<RuleMedicationState> rules = new List<RuleMedicationState> {
             GetRule4Hours(medications),
             GetRule2Hours(medications),

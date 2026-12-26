@@ -16,7 +16,7 @@ public class MedicationAntibiotique_Tests
     public void GetMedicationState_Empty() {
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationAntibiotique medication = new MedicationAntibiotique(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(new List<Medication>(), true);
+        MedicationState medicationState = medication.GetMedicationState(new List<Medication>(), true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Antibiotique, medicationState.DrugId);
@@ -46,7 +46,7 @@ public class MedicationAntibiotique_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationAntibiotique medication = new MedicationAntibiotique(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Antibiotique, medicationState.DrugId);
@@ -71,7 +71,7 @@ public class MedicationAntibiotique_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationAntibiotique medication = new MedicationAntibiotique(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Antibiotique, medicationState.DrugId);
@@ -96,7 +96,7 @@ public class MedicationAntibiotique_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationAntibiotique medication = new MedicationAntibiotique(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Antibiotique, medicationState.DrugId);
@@ -127,7 +127,7 @@ public class MedicationAntibiotique_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationAntibiotique medication = new MedicationAntibiotique(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Antibiotique, medicationState.DrugId);
@@ -158,7 +158,7 @@ public class MedicationAntibiotique_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationAntibiotique medication = new MedicationAntibiotique(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Antibiotique, medicationState.DrugId);
@@ -195,7 +195,7 @@ public class MedicationAntibiotique_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationAntibiotique medication = new MedicationAntibiotique(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Antibiotique, medicationState.DrugId);
@@ -232,7 +232,7 @@ public class MedicationAntibiotique_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationAntibiotique medication = new MedicationAntibiotique(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Antibiotique, medicationState.DrugId);
@@ -275,7 +275,7 @@ public class MedicationAntibiotique_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationAntibiotique medication = new MedicationAntibiotique(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Antibiotique, medicationState.DrugId);
@@ -318,7 +318,7 @@ public class MedicationAntibiotique_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationAntibiotique medication = new MedicationAntibiotique(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Antibiotique, medicationState.DrugId);
@@ -345,7 +345,7 @@ public class MedicationAntibiotique_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationAntibiotique medication = new MedicationAntibiotique(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Antibiotique, medicationState.DrugId);
@@ -390,7 +390,7 @@ public class MedicationAntibiotique_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationAntibiotique medication = new MedicationAntibiotique(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Antibiotique, medicationState.DrugId);
@@ -429,7 +429,7 @@ public class MedicationAntibiotique_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationAntibiotique medication = new MedicationAntibiotique(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Antibiotique, medicationState.DrugId);
@@ -467,7 +467,7 @@ public class MedicationAntibiotique_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationAntibiotique medication = new MedicationAntibiotique(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Antibiotique, medicationState.DrugId);

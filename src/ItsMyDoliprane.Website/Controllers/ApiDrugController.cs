@@ -15,10 +15,10 @@ public class ApiDrugController : ApiController
     [HttpPut]
     public IActionResult Update([FromBody] UpdateDrugRequest request) {
         return Execute(() => {
-            _useDrugs.UpdateDrug(request.Id, request.ForAdult, request.ForChild);
+            _useDrugs.UpdateDrug(request.Id, request.ForAdult, request.ForChild, request.ForBaby);
         });
     }
 }
 
-public record UpdateDrugRequest(int Id, bool ForAdult, bool ForChild);
+public record UpdateDrugRequest(int Id, bool ForAdult, bool ForChild, bool ForBaby);
 

@@ -11,5 +11,6 @@ public class DrugSettingViewModel
     public string Name { get; init; } = null!;
     public bool ForAdult { get; init; }
     public bool ForChild { get; init; }
+    public bool ForBaby { get; init; }
 }
 

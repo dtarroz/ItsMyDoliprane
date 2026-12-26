@@ -16,7 +16,7 @@ public class MedicationAllDrug_Tests
     public void GetMedicationState_Empty() {
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationAllDrug medication = new MedicationAllDrug(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(new List<Medication>(), true);
+        MedicationState medicationState = medication.GetMedicationState(new List<Medication>(), true, false);
 
         Assert.NotNull(medicationState);
         Assert.Null(medicationState.DrugId);
@@ -45,7 +45,7 @@ public class MedicationAllDrug_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationAllDrug medication = new MedicationAllDrug(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Null(medicationState.DrugId);
@@ -75,7 +75,7 @@ public class MedicationAllDrug_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationAllDrug medication = new MedicationAllDrug(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Null(medicationState.DrugId);
@@ -105,7 +105,7 @@ public class MedicationAllDrug_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationAllDrug medication = new MedicationAllDrug(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Null(medicationState.DrugId);

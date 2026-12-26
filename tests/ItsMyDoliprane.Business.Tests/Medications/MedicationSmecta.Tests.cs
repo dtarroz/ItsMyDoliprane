@@ -16,7 +16,7 @@ public class MedicationSmecta_Tests
     public void GetMedicationState_Empty() {
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(new List<Medication>(), true);
+        MedicationState medicationState = medication.GetMedicationState(new List<Medication>(), true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -49,7 +49,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -94,7 +94,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -139,7 +139,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -184,7 +184,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -229,7 +229,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -285,7 +285,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -341,7 +341,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -397,7 +397,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -453,7 +453,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -520,7 +520,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -587,7 +587,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -654,7 +654,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -721,7 +721,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -799,7 +799,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -877,7 +877,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -955,7 +955,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -1033,7 +1033,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -1122,7 +1122,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -1211,7 +1211,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -1300,7 +1300,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -1389,7 +1389,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -1425,7 +1425,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -1505,7 +1505,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);
@@ -1574,7 +1574,7 @@ public class MedicationSmecta_Tests
         };
         IDrugRepository drugRepository = new DrugRepositoryMock();
         MedicationSmecta medication = new MedicationSmecta(drugRepository);
-        MedicationState medicationState = medication.GetMedicationState(medications, true);
+        MedicationState medicationState = medication.GetMedicationState(medications, true, false);
 
         Assert.NotNull(medicationState);
         Assert.Equal(DrugId.Smecta, medicationState.DrugId);

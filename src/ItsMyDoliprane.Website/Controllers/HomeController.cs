@@ -23,14 +23,16 @@ public class HomeController : Controller
     public IActionResult Index(int personId = 1) {
         if (!IsPersonExists(personId))
             return RedirectToAction("Index");
-        bool isAdult = PersonIsAdult(personId);
+        bool isBaby = PersonIsBaby(personId);
+        bool isAdult = !isBaby && PersonIsAdult(personId);
         List<Medication> medications = _useMedications.GetMedicationsSinceDate(personId, DateTime.Now.AddMonths(-1));
-        var states = _useMedications.GetMedicationsStates(personId, isAdult).Where(s => IsDrugAllowForPerson(s.DrugId, personId)).ToList();
+        var states = _useMedications.GetMedicationsStates(personId, isAdult, isBaby).Where(s => IsDrugAllowForPerson(s.DrugId, personId)).ToList();
         HomeViewModel model = new HomeViewModel {
             PersonId = personId,
             Persons = _persons.ToDictionary(p => p.Id, p => p.Name),
             Drugs = GetListDrugs(personId),
-            TimeProgressBars = GetTimeProgressBars(states, isAdult),
+            DrugCanNotBeTaken = GetDrugCanNotBeTaken(_drugs, GetTimeProgressBars(states, isAdult, isBaby)),
+            TimeProgressBars = GetTimeProgressBars(states, isAdult, isBaby),
             Medications = GetMedications(medications)
         };
         return View(model);
@@ -58,6 +60,8 @@ public class HomeController : Controller
     }
 
     private bool IsDrugAllowForPerson(Drug drug, int personId) {
+        if (PersonIsBaby(personId))
+            return drug.ForBaby;
         switch (PersonIsAdult(personId)) {
             case true when drug.ForAdult:
             case false when drug.ForChild: return true;
@@ -70,12 +74,17 @@ public class HomeController : Controller
         return person.IsAdult;
     }
 
-    private static List<TimeProgressBar> GetTimeProgressBars(List<MedicationState> states, bool isAdult) {
+    private bool PersonIsBaby(int personId) {
+        Person person = _persons.Single(p => p.Id == personId);
+        return person.IsBaby;
+    }
+
+    private static List<TimeProgressBar> GetTimeProgressBars(List<MedicationState> states, bool isAdult, bool isBaby) {
         var timeProgressBar = new List<TimeProgressBar> {
             GetProgressBarAllDrug(states),
-            GetProgressBarDoliprane(states, isAdult),
+            GetProgressBarDoliprane(states, isAdult, isBaby),
             GetProgressBarIbuprofene(states),
-            GetProgressBarHumex(states),
+            GetProgressBarHumex(states, isAdult, isBaby),
             GetProgressBarAntibiotique(states),
             GetProgressBarProbiotique(states),
             GetProgressBarTopalgic(states),
@@ -123,7 +132,7 @@ public class HomeController : Controller
         return tooltip;
     }
 
-    private static TimeProgressBar GetProgressBarDoliprane(List<MedicationState> states, bool isAdult) {
+    private static TimeProgressBar GetProgressBarDoliprane(List<MedicationState> states, bool isAdult, bool isBaby) {
         MedicationState? state = states.Find(s => s.DrugId == DrugId.Doliprane);
         return new TimeProgressBar {
             Visible = GetMedicationStateVisible(state, states),
@@ -136,7 +145,7 @@ public class HomeController : Controller
         };
     }
 
-    private static string GetToolTipParacetamol(MedicationState? state, bool isAdult) {
+    private static string GetToolTipParacetamol(MedicationState? state, bool isAdult, bool isBaby) {
         string tooltip = "";
         string? nextMedicationYes = state?.NextMedicationYes?.ToString("HH:mm");
         string? nextMedicationPossible = state?.NextMedicationPossible?.ToString("HH:mm");
@@ -183,7 +192,7 @@ public class HomeController : Controller
         return (dateTime2.Value - dateTime1.Value).TotalHours;
     }
 
-    private static TimeProgressBar GetProgressBarHumex(List<MedicationState> states) {
+    private static TimeProgressBar GetProgressBarHumex(List<MedicationState> states, bool isAdult, bool isBaby) {
         MedicationState? state = states.Find(s => s.DrugId == DrugId.Humex);
         return new TimeProgressBar {
             Visible = GetMedicationStateVisible(state, states),
@@ -192,7 +201,7 @@ public class HomeController : Controller
                 DrugId.HumexNuit => "Humex nuit",
                 _                => "Humex"
             },
-            Tooltip = GetToolTipParacetamol(state, true),
+            Tooltip = GetToolTipParacetamol(state, isAdult, isBaby),
             Opinion = state?.Opinion.ToString().ToLower() ?? MedicationOpinion.Yes.ToString().ToLower(),
             CurrentValue = GetDuration(state?.LastMedicationNo, DateTime.Now),
             MaxValue = (int)Math.Ceiling(GetDuration(state?.LastMedicationNo, state?.NextMedicationYes)),

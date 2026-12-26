@@ -19,7 +19,7 @@ public class MedicationHumex : MedicationDrug
         _medicationAllDrug = medicationAllDrug;
     }
 
-    public override MedicationState GetMedicationState(List<Medication> medications, bool isAdult) {
+    public override MedicationState GetMedicationState(List<Medication> medications, bool isAdult, bool isBaby) {
         List<RuleMedicationStateHumex> rules = new List<RuleMedicationStateHumex> {
             GetRule4Hours(medications),
             GetRule6HoursAfterHumexNuit(medications),
@@ -27,7 +27,7 @@ public class MedicationHumex : MedicationDrug
             GetRule1Nuit(medications),
             GetRule3Jour(medications),
             GetRuleIbuprofene(medications),
-            GetRuleAllDrug(medications, isAdult)
+            GetRuleAllDrug(medications, isAdult, isBaby)
         };
         rules.Add(GetBanDrug(rules, medications));
         return new MedicationState {
@@ -122,8 +122,8 @@ public class MedicationHumex : MedicationDrug
         return new RuleMedicationStateHumex { Opinion = MedicationOpinion.Yes };
     }
 
-    private RuleMedicationStateHumex GetRuleAllDrug(List<Medication> medications, bool isAdult) {
-        MedicationState state = _medicationAllDrug.GetMedicationState(medications, isAdult);
+    private RuleMedicationStateHumex GetRuleAllDrug(List<Medication> medications, bool isAdult, bool isBaby) {
+        MedicationState state = _medicationAllDrug.GetMedicationState(medications, isAdult, isBaby);
         return new RuleMedicationStateHumex {
             Opinion = state.Opinion,
             LastMedicationNo = state.LastMedicationNo,

@@ -4,6 +4,7 @@ export interface UpdateDrugRequest {
     id: number;
     forAdult: boolean;
     forChild: boolean;
+    forBaby: boolean;
 }
 
 export class ApiDrug {

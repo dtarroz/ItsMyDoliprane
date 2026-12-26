@@ -19,7 +19,8 @@ namespace ItsMyDoliprane.Generator
             string nom = fileMedicament.Nom;
             MethodPosologie methodPosologieAdulte = GetMethodPosologie(nom, GetPosologie(fileMedicament, "Adulte"), drugCompositionId);
             MethodPosologie methodPosologieEnfant = GetMethodPosologie(nom, GetPosologie(fileMedicament, "Enfant"), drugCompositionId);
-            return Generate(nom, methodPosologieAdulte, methodPosologieEnfant);
+            MethodPosologie methodPosologieBebe = GetMethodPosologie(nom, GetPosologie(fileMedicament, "Bebe"), drugCompositionId);
+            return Generate(nom, methodPosologieAdulte, methodPosologieEnfant, methodPosologieBebe);
         }
 
         private static FilePosologie GetPosologie(FileMedicament fileMedicament, string categorie) {
@@ -190,7 +191,7 @@ namespace ItsMyDoliprane.Generator
             return drugId.Contains(drug);
         }
 
-        private static string Generate(string nom, MethodPosologie methodPosologieAdulte, MethodPosologie methodPosologieEnfant) {
+        private static string Generate(string nom, MethodPosologie methodPosologieAdulte, MethodPosologie methodPosologieEnfant, MethodPosologie methodPosologieBebe) {
             return $@"
 using ItsMyDoliprane.Business.Enums;
 using ItsMyDoliprane.Business.Models;
@@ -204,13 +205,18 @@ public class {GetClassName(nom)} : MedicationDrug
 {{
     public {GetClassName(nom)}(IDrugRepository drugRepository) : base(drugRepository) {{}}
 
-    public override MedicationState GetMedicationState(List<Medication> medications, bool isAdult) {{
+    public override MedicationState GetMedicationState(List<Medication> medications, bool isAdult, bool isBaby) {{
         List<RuleMedicationState> rules;
         List<Medication> filteredMedications;
         if (isAdult) {{
             filteredMedications = FilterMedication(medications, {methodPosologieAdulte.MedicationFilterHour});
             rules = new List<RuleMedicationState> {{
                 {GetCallMethods(methodPosologieAdulte.Methods)}
+            }};
+        }} else if (isBaby) {{
+            filteredMedications = FilterMedication(medications, {methodPosologieBebe.MedicationFilterHour});
+            rules = new List<RuleMedicationState> {{
+                {GetCallMethods(methodPosologieBebe.Methods)}
             }};
         }} else {{ 
             filteredMedications = FilterMedication(medications, {methodPosologieEnfant.MedicationFilterHour});
@@ -233,6 +239,8 @@ public class {GetClassName(nom)} : MedicationDrug
     {GetMethods(methodPosologieAdulte.Methods)}
 
     {GetMethods(methodPosologieEnfant.Methods)}
+
+    {GetMethods(methodPosologieBebe.Methods)}
 
     private RuleMedicationState NoPosologie(List<Medication> medications) {{
         return new RuleMedicationState {{

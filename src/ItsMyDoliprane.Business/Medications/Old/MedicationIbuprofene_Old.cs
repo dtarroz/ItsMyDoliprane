@@ -13,12 +13,12 @@ public class MedicationIbuprofene_Old : MedicationDrug
         _medicationAllDrug = medicationAllDrug;
     }
 
-    public override MedicationState GetMedicationState(List<Medication> medications, bool isAdult) {
+    public override MedicationState GetMedicationState(List<Medication> medications, bool isAdult, bool isBaby) {
         List<RuleMedicationState> rules = new List<RuleMedicationState> {
             GetRule8Hours(medications),
             GetRule3Drug(medications),
             GetRuleParacetamol(medications),
-            GetRuleAllDrug(medications, isAdult)
+            GetRuleAllDrug(medications, isAdult, isBaby)
         };
         return new MedicationState {
             DrugId = DrugId.Ibuprofene,
@@ -122,8 +122,8 @@ public class MedicationIbuprofene_Old : MedicationDrug
         }
     }
 
-    private RuleMedicationState GetRuleAllDrug(List<Medication> medications, bool isAdult) {
-        MedicationState state = _medicationAllDrug.GetMedicationState(medications, isAdult);
+    private RuleMedicationState GetRuleAllDrug(List<Medication> medications, bool isAdult, bool isBaby) {
+        MedicationState state = _medicationAllDrug.GetMedicationState(medications, isAdult, isBaby);
         return new RuleMedicationState {
             Opinion = state.Opinion,
             LastMedicationNo = state.LastMedicationNo,

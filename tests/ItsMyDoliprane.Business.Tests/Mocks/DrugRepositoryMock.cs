@@ -36,7 +36,7 @@ public class DrugRepositoryMock : IDrugRepository
         return new List<MedicationDosage>();
     }
 
-    public void UpdateDrug(int drugId, bool forAdult, bool forChild) {
+    public void UpdateDrug(int drugId, bool forAdult, bool forChild, bool forBebe) {
         throw new System.NotImplementedException();
     }
 }

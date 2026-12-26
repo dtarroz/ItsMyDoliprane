@@ -19,7 +19,8 @@ public class SettingsController : Controller
                                      Id = d.Id,
                                      Name = d.Name,
                                      ForAdult = d.ForAdult,
-                                     ForChild = d.ForChild
+                                     ForChild = d.ForChild,
+                                     ForBaby = d.ForBaby
                                  }).ToList()
         };
         return View(model);
