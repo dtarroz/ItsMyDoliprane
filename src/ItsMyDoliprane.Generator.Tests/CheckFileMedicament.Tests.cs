@@ -125,6 +125,16 @@ public class CheckFileMedicament_Tests
                       3+ : Non
                 FIN", 1, "Enfant")]
     [TestCase(@"MEDICAMENT Toto1
+                  POSOLOGIE Bebe SUR 24h
+                    PRISE Toto1
+                      0-3 : Oui
+                      3+ : Non
+                  POSOLOGIE Bebe SUR 24h
+                    PRISE Toto2_Compo
+                      0-3 : Oui
+                      3+ : Non
+                FIN", 1, "Bebe")]
+    [TestCase(@"MEDICAMENT Toto1
                   POSOLOGIE Adulte SUR 24h
                     PRISE Toto1
                       0-3 : Oui

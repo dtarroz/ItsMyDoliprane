@@ -200,6 +200,36 @@ public class ParseMedFile_Tests
                       3+ : Non
                 FIN", 1, "POSOLOGIE ENFANT SUR 24h")]
     [TestCase(@"MEDICAMENT Toto1
+                  POSOLOGIE Adulte SUR 24h
+                    PRISE Doliprane
+                      0-3 : Oui
+                      3+ : Non
+                  POSOLOGIE BEBE SUR 24h
+                    PRISE Doliprane
+                      0-3 : Oui
+                      3+ : Non
+                FIN", 1, "POSOLOGIE BEBE SUR 24h")]
+    [TestCase(@"MEDICAMENT Toto1
+                  POSOLOGIE Adulte SUR 24h
+                    PRISE Doliprane
+                      0-3 : Oui
+                      3+ : Non
+                  POSOLOGIE Bebe sur 24h
+                    PRISE Doliprane
+                      0-3 : Oui
+                      3+ : Non
+                FIN", 1, "POSOLOGIE Bebe sur 24h")]
+    [TestCase(@"MEDICAMENT Toto1
+                  POSOLOGIE Adulte SUR 24h
+                    PRISE Doliprane
+                      0-3 : Oui
+                      3+ : Non
+                  POSOLOGIE Bebes SUR 24h
+                    PRISE Doliprane
+                      0-3 : Oui
+                      3+ : Non
+                FIN", 1, "POSOLOGIE Bebes SUR 24h")]
+    [TestCase(@"MEDICAMENT Toto1
                   POSOLOGIES Adulte SUR 24h
                     PRISE Doliprane
                       0-3 : Oui
@@ -300,6 +330,32 @@ public class ParseMedFile_Tests
                       3+ : Non
                 FIN", "Enfant")]
     [TestCase(@"MEDICAMENT Toto1
+                  POSOLOGIE Bebe SUR 24h
+                    PRISE Doliprane
+                      0-3 : Oui
+                      3+ : Non
+                FIN", "Bebe")]
+    [TestCase(@"MEDICAMENT Toto1
+                  POSOLOGIE Adulte SUR 24h
+                    PRISE Doliprane
+                      0-3 : Oui
+                      3+ : Non
+                  POSOLOGIE Bebe SUR 24h
+                    PRISE Doliprane
+                      0-3 : Oui
+                      3+ : Non
+                FIN", "Adulte", "Bebe")]
+    [TestCase(@"MEDICAMENT Toto1
+                  POSOLOGIE Bebe SUR 24h
+                    PRISE Doliprane
+                      0-3 : Oui
+                      3+ : Non
+                  POSOLOGIE Enfant SUR 24h
+                    PRISE Doliprane
+                      0-3 : Oui
+                      3+ : Non
+                FIN", "Bebe", "Enfant")]
+    [TestCase(@"MEDICAMENT Toto1
                   POSOLOGIE Adulte SUR 24h
                     PRISE Doliprane
                       0-3 : Oui
@@ -308,7 +364,11 @@ public class ParseMedFile_Tests
                     PRISE Doliprane
                       0-3 : Oui
                       3+ : Non
-                FIN", "Adulte", "Enfant")]
+                  POSOLOGIE Bebe SUR 24h
+                    PRISE Doliprane
+                      0-3 : Oui
+                      3+ : Non
+                FIN", "Adulte", "Enfant", "Bebe")]
     [TestCase(@"MEDICAMENT Toto1
 
                   POSOLOGIE Adulte SUR 24h
