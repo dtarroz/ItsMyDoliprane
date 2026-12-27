@@ -31,7 +31,7 @@ public class HomeController : Controller
             PersonId = personId,
             Persons = _persons.ToDictionary(p => p.Id, p => p.Name),
             Drugs = GetListDrugs(personId),
-            DrugCanNotBeTaken = GetDrugCanNotBeTaken(_drugs, GetTimeProgressBars(states, isAdult, isBaby)),
+            //DrugCanNotBeTaken = GetDrugCanNotBeTaken(_drugs, GetTimeProgressBars(states, isAdult, isBaby)),
             TimeProgressBars = GetTimeProgressBars(states, isAdult, isBaby),
             Medications = GetMedications(medications)
         };
