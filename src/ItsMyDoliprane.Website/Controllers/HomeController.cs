@@ -137,7 +137,7 @@ public class HomeController : Controller
         return new TimeProgressBar {
             Visible = GetMedicationStateVisible(state, states),
             Caption = "Doliprane",
-            Tooltip = GetToolTipParacetamol(state, isAdult),
+            Tooltip = GetToolTipParacetamol(state, isAdult, isBaby),
             Opinion = state?.Opinion.ToString().ToLower() ?? MedicationOpinion.Yes.ToString().ToLower(),
             CurrentValue = GetDuration(state?.LastMedicationNo, DateTime.Now),
             MaxValue = (int)Math.Ceiling(GetDuration(state?.LastMedicationNo, state?.NextMedicationYes)),
