@@ -4,26 +4,30 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ItsMyDoliprane.Controllers;
 
-public class SettingsController : Controller
+public class SettingsController(UseDrugs useDrugs, UsePersons usePersons) : Controller
 {
-    private readonly UseDrugs _useDrugs;
-
-    public SettingsController(UseDrugs useDrugs) {
-        _useDrugs = useDrugs;
-    }
-
     public IActionResult Index() {
-        var drugs = _useDrugs.GetDrugs();
+        var drugs = useDrugs.GetDrugs();
+        var persons = usePersons.GetPersons();
         SettingsViewModel model = new SettingsViewModel {
-            Drugs = drugs.Select(d => new DrugSettingViewModel {
-                                     Id = d.Id,
-                                     Name = d.Name,
-                                     ForAdult = d.ForAdult,
-                                     ForChild = d.ForChild,
-                                     ForBaby = d.ForBaby
-                                 }).ToList()
+            Drugs = [
+                .. drugs.Select(d => new DrugSettingViewModel {
+                                    Id = d.Id,
+                                    Name = d.Name,
+                                    ForAdult = d.ForAdult,
+                                    ForChild = d.ForChild,
+                                    ForBaby = d.ForBaby
+                                })
+            ],
+            Persons = [
+                .. persons.Select(p => new PersonSettingViewModel {
+                                      Id = p.Id,
+                                      Name = p.Name,
+                                      IsAdult = p.IsAdult,
+                                      IsBaby = p.IsBaby
+                                  })
+            ]
         };
         return View(model);
     }
 }
-

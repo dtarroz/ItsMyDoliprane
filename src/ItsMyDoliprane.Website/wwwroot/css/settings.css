@@ -3,7 +3,7 @@
 /* ===== Overrides container pour la page settings ===== */
 
 .container {
-    gap: 18px;
+    gap: 30px;
 }
 
 .title {
@@ -38,6 +38,14 @@
     padding: 0 4px 6px 4px;
     border-bottom: 1px solid #2A2A2A;
     margin-bottom: 4px;
+}
+
+.settings-col-name {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .settings-col-label {
@@ -112,5 +120,54 @@
 .toggle input:checked + .toggle-slider::after {
     transform: translateX(18px);
     background: var(--button-color-default);
+}
+
+/* ===== Section personnes ===== */
+
+.settings-header-persons {
+    display: grid;
+    grid-template-columns: 1fr 120px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 4px 6px 4px;
+    border-bottom: 1px solid #2A2A2A;
+    margin-bottom: 4px;
+}
+
+.settings-row-person {
+    display: grid;
+    grid-template-columns: 1fr 120px;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 4px;
+    border-bottom: 1px solid #1E1E1E;
+}
+
+.settings-row-person:last-child {
+    border-bottom: none;
+}
+
+.settings-row-person select {
+    width: 100%;
+    padding: 6px 8px;
+    font-size: 0.9rem;
+    border: 1px solid #555;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: white;
+    color: black;
+    /* iOS 15+ cache la flèche native quand des styles custom sont appliqués.
+       On la masque explicitement et on ajoute une flèche custom. */
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.41 0L6 4.58 10.59 0 12 1.41l-6 6-6-6z' fill='%23666'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 12px;
+}
+
+.settings-row-person select:focus {
+    outline: none;
+    border-color: var(--button-color-default);
 }
 

@@ -17,6 +17,41 @@
         <a asp-controller="Home" asp-action="Index" class="back-link">←</a>
         Configuration
     </div>
+
+    <div class="settings-section">
+        <div class="settings-header settings-header-persons">
+            <span class="settings-col-name">Personne</span>
+            <span class="settings-col-label">Type</span>
+        </div>
+        @foreach (PersonSettingViewModel person in Model.Persons) {
+            string type = person.IsAdult
+                ? "adulte"
+                : person.IsBaby
+                    ? "bebe"
+                    : "enfant";
+            <div class="settings-row settings-row-person" data-person-id="@person.Id">
+                <span class="settings-drug-name">@person.Name</span>
+                <select data-field="personType" data-person-id="@person.Id">
+                    @if (type == "adulte") {
+                        <option value="adulte" selected>Adulte</option>
+                    } else {
+                        <option value="adulte">Adulte</option>
+                    }
+                    @if (type == "enfant") {
+                        <option value="enfant" selected>Enfant</option>
+                    } else {
+                        <option value="enfant">Enfant</option>
+                    }
+                    @if (type == "bebe") {
+                        <option value="bebe" selected>Bébé</option>
+                    } else {
+                        <option value="bebe">Bébé</option>
+                    }
+                </select>
+            </div>
+        }
+    </div>
+
     <div class="settings-section">
         <div class="settings-header">
             <span class="settings-col-name"></span>
@@ -43,4 +78,3 @@
         }
     </div>
 </div>
-

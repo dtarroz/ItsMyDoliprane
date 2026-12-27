@@ -1,17 +1,16 @@
-﻿using ItsMyDoliprane.Repository;
+using ItsMyDoliprane.Repository;
 using ItsMyDoliprane.Repository.Models;
 
 namespace ItsMyDoliprane.Business;
 
-public class UsePersons
+// ReSharper disable once ClassNeverInstantiated.Global
+public class UsePersons(PersonRepository personRepository)
 {
-    private readonly PersonRepository _personRepository;
-
-    public UsePersons(PersonRepository personRepository) {
-        _personRepository = personRepository;
+    public List<Person> GetPersons() {
+        return personRepository.GetPersons();
     }
 
-    public List<Person> GetPersons() {
-        return _personRepository.GetPersons();
+    public void UpdatePerson(int personId, bool isAdult, bool isBaby) {
+        personRepository.UpdatePerson(personId, isAdult, isBaby);
     }
 }
