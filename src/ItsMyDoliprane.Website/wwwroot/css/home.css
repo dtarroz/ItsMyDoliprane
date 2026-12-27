@@ -31,7 +31,7 @@ body {
     align-items: center;
     gap: 22px;
     border-radius: 7px;
-    padding: 30px;
+    padding: 20px 30px 30px;
     background-color: var(--background-color-default);
     width: 300px;
 }
