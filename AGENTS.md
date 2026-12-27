@@ -59,7 +59,27 @@ Quand on ajoute un champ booléen sur un médicament (`ForBaby`) :
 - JS/TS (`settings.js`, `settings.ts`, `api/_drug.js`, `api/_drug.ts`) : lire et envoyer `forBaby`.
 - Contrôleur d'accueil (`HomeController`) : déterminer `isBaby`, `isAdult` (un bébé n'est pas adulte), filtrer les médicaments par `ForBaby` pour un bébé, et adapter les tooltips/barres de progression.
 
-## 7. Vérification avant de terminer
+## 7. Éléments `<select>` et iOS
+
+Sous iOS, la flèche native d'un `<select>` ne s'affiche pas quand des styles CSS custom sont appliqués. L'implémentation du projet utilise :
+
+- `appearance: none` et `-webkit-appearance: none` sur le `<select>` pour masquer la flèche native.
+- Une flèche custom via `background-image` (data URI SVG) sur `.settings-row-person select` :
+
+```css
+.settings-row-person select {
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.41 0L6 4.58 10.59 0 12 1.41l-6 6-6-6z' fill='%23666'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 12px;
+}
+```
+
+Aucun élément HTML supplémentaire (wrapper) n'est ajouté : la flèche est gérée uniquement par le background CSS.
+
+## 8. Vérification avant de terminer
 
 Toujours exécuter à la fin :
 ```bash
