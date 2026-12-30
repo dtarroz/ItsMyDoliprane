@@ -522,9 +522,11 @@ public class HomeController : Controller
     }
 
     private List<MedicationViewModel> GetMedications(IEnumerable<Medication> medications) {
+        DateTime today = DateTime.Today;
         return medications.GroupBy(m => m.DateTime.Date)
                           .Select(group => new MedicationViewModel {
                                       Date = group.Key.ToString("dd/MM"),
+                                      IsToday = group.Key == today,
                                       Details = group.Select(d => new MedicationDetailViewModel {
                                                                  Id = d.Id,
                                                                  Drug = _drugs.Find(dr => dr.Id == d.DrugId)?.Name

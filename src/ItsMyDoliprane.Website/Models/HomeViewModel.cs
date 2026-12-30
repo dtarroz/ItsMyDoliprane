@@ -26,6 +26,7 @@ public class TimeProgressBar
 public class MedicationViewModel
 {
     public string Date { get; init; } = null!;
+    public bool IsToday { get; init; }
     public List<MedicationDetailViewModel> Details { get; init; } = null!;
 }
 

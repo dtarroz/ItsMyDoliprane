@@ -252,6 +252,11 @@ time-progress-bar {
     background: var(--button-color-default);
 }
 
+/* date du jour : fond vert (même couleur que les barres de progression) */
+.history-date > span.history-date-today {
+    outline: 4px solid green;
+}
+
 /* ligne verticale d'indentation qui relie les horaires au jour */
 .history-date-entries {
     border-left: 2px solid #2E2E2E;

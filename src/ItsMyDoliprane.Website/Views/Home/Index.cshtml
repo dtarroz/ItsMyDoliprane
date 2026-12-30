@@ -78,7 +78,7 @@
             </span>
             @foreach (MedicationViewModel medication in Model.Medications) {
                 <div class="history-date">
-                    <span>@medication.Date</span>
+                    <span class="@(medication.IsToday ? "history-date-today" : null)">@medication.Date</span>
                     <div class="history-date-entries">
                         @foreach (MedicationDetailViewModel detail in medication.Details) {
                             <div class="history-detail">
