@@ -44,7 +44,8 @@
         </div>
         <select id="drug">
             @foreach (var drug in Model.Drugs) {
-                <option value="@drug.Key">@drug.Value</option>
+                string warning = Model.DrugCanNotBeTaken.ContainsKey(drug.Key) && Model.DrugCanNotBeTaken[drug.Key] ? " ⚠️" : "";
+                <option value="@drug.Key">@drug.Value@warning</option>
             }
         </select>
         <span id="custom-date-link" class="datetime-title">Personnaliser la date et l'heure</span>

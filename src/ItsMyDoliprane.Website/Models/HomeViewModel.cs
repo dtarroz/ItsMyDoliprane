@@ -5,13 +5,14 @@ public class HomeViewModel
     public int PersonId { get; set; }
     public Dictionary<int, string> Persons { get; set; } = null!;
     public List<KeyValuePair<int, string>> Drugs { get; set; } = null!;
-    //public Dictionary<int, bool> DrugCanNotBeTaken { get; set; } = null!;
+    public Dictionary<int, bool> DrugCanNotBeTaken { get; set; } = null!;
     public List<TimeProgressBar> TimeProgressBars { get; set; } = null!;
     public List<MedicationViewModel> Medications { get; set; } = null!;
 }
 
 public class TimeProgressBar
 {
+    public int? DrugId { get; set; }
     public bool Visible { get; set; }
     public string Caption { get; set; } = null!;
     public string Tooltip { get; set; } = null!;

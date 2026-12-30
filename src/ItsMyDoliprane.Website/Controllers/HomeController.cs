@@ -31,7 +31,7 @@ public class HomeController : Controller
             PersonId = personId,
             Persons = _persons.ToDictionary(p => p.Id, p => p.Name),
             Drugs = GetListDrugs(personId),
-            //DrugCanNotBeTaken = GetDrugCanNotBeTaken(_drugs, GetTimeProgressBars(states, isAdult, isBaby)),
+            DrugCanNotBeTaken = GetDrugCanNotBeTaken(_drugs, GetTimeProgressBars(states, isAdult, isBaby)),
             TimeProgressBars = GetTimeProgressBars(states, isAdult, isBaby),
             Medications = GetMedications(medications)
         };
@@ -135,6 +135,7 @@ public class HomeController : Controller
     private static TimeProgressBar GetProgressBarDoliprane(List<MedicationState> states, bool isAdult, bool isBaby) {
         MedicationState? state = states.Find(s => s.DrugId == DrugId.Doliprane);
         return new TimeProgressBar {
+            DrugId = (int)DrugId.Doliprane,
             Visible = GetMedicationStateVisible(state, states),
             Caption = "Doliprane",
             Tooltip = GetToolTipParacetamol(state, isAdult, isBaby),
@@ -165,6 +166,7 @@ public class HomeController : Controller
     private static TimeProgressBar GetProgressBarIbuprofene(List<MedicationState> states) {
         MedicationState? state = states.Find(s => s.DrugId == DrugId.Ibuprofene);
         return new TimeProgressBar {
+            DrugId = (int)DrugId.Ibuprofene,
             Visible = GetMedicationStateVisible(state, states),
             Caption = "Ibuprofène",
             Tooltip = GetToolTipIbuprofene(state),
@@ -195,6 +197,7 @@ public class HomeController : Controller
     private static TimeProgressBar GetProgressBarHumex(List<MedicationState> states, bool isAdult, bool isBaby) {
         MedicationState? state = states.Find(s => s.DrugId == DrugId.Humex);
         return new TimeProgressBar {
+            DrugId = (int)DrugId.Humex,
             Visible = GetMedicationStateVisible(state, states),
             Caption = state?.NextDrug switch {
                 DrugId.HumexJour => "Humex jour",
@@ -212,6 +215,7 @@ public class HomeController : Controller
     private static TimeProgressBar GetProgressBarAntibiotique(List<MedicationState> states) {
         MedicationState? state = states.Find(s => s.DrugId == DrugId.Antibiotique);
         return new TimeProgressBar {
+            DrugId = (int)DrugId.Antibiotique,
             Visible = GetMedicationStateVisible(state, states),
             Caption = "Antibiotique",
             Tooltip = GetToolTipAntibiotique(state),
@@ -239,6 +243,7 @@ public class HomeController : Controller
     private static TimeProgressBar GetProgressBarProbiotique(List<MedicationState> states) {
         MedicationState? state = states.Find(s => s.DrugId == DrugId.Probiotique);
         return new TimeProgressBar {
+            DrugId = (int)DrugId.Probiotique,
             Visible = GetMedicationStateVisible(state, states),
             Caption = "Probiotique",
             Tooltip = GetToolTipProbiotique(state),
@@ -267,6 +272,7 @@ public class HomeController : Controller
         MedicationState? state = states.Find(s => s.DrugId == DrugId.Smecta);
         int count = state?.Dosages.FirstOrDefault(d => d.DrugCompositionId == DrugCompositionId.Diosmectite)?.Number ?? 0;
         return new TimeProgressBar {
+            DrugId = (int)DrugId.Smecta,
             Visible = GetMedicationStateVisible(state, states),
             Caption = "Smecta",
             Tooltip = GetToolTipSmecta(state),
@@ -290,6 +296,7 @@ public class HomeController : Controller
     private static TimeProgressBar GetProgressBarTopalgic(List<MedicationState> states) {
         MedicationState? state = states.Find(s => s.DrugId == DrugId.Topalgic);
         return new TimeProgressBar {
+            DrugId = (int)DrugId.Topalgic,
             Visible = GetMedicationStateVisible(state, states),
             Caption = "Topalgic",
             Tooltip = GetToolTipTopalgic(state),
@@ -317,6 +324,7 @@ public class HomeController : Controller
     private static TimeProgressBar GetProgressBarImmodiumCaps(List<MedicationState> states) {
         MedicationState? state = states.Find(s => s.DrugId == DrugId.ImmodiumCaps);
         return new TimeProgressBar {
+            DrugId = (int)DrugId.ImmodiumCaps,
             Visible = GetMedicationStateVisible(state, states),
             Caption = "Immodium Caps",
             Tooltip = GetToolTipImmodiumCaps(state),
@@ -341,6 +349,7 @@ public class HomeController : Controller
     private static TimeProgressBar GetProgressBarProvames(List<MedicationState> states) {
         MedicationState? state = states.Find(s => s.DrugId == DrugId.Provames);
         return new TimeProgressBar {
+            DrugId = (int)DrugId.Provames,
             Visible = GetMedicationStateVisible(state, states),
             Caption = "Provames",
             Tooltip = GetToolTipProvames(state),
@@ -365,6 +374,7 @@ public class HomeController : Controller
     private static TimeProgressBar GetProgressBarAspegicNourrissons(List<MedicationState> states) {
         MedicationState? state = states.Find(s => s.DrugId == DrugId.AspegicNourrissons);
         return new TimeProgressBar {
+            DrugId = (int)DrugId.AspegicNourrissons,
             Visible = GetMedicationStateVisible(state, states),
             Caption = "Aspegic Nourrissons",
             Tooltip = GetToolTipAspegicNourrissons(state),
@@ -389,6 +399,7 @@ public class HomeController : Controller
     private static TimeProgressBar GetProgressBarProgestan(List<MedicationState> states) {
         MedicationState? state = states.Find(s => s.DrugId == DrugId.Progestan);
         return new TimeProgressBar {
+            DrugId = (int)DrugId.Progestan,
             Visible = GetMedicationStateVisible(state, states),
             Caption = "Progestan",
             Tooltip = GetToolTipProgestan(state),
@@ -413,6 +424,7 @@ public class HomeController : Controller
     private static TimeProgressBar GetProgressBarGavisconNourrissons(List<MedicationState> states) {
         MedicationState? state = states.Find(s => s.DrugId == DrugId.GavisconNourrissons);
         return new TimeProgressBar {
+            DrugId = (int)DrugId.GavisconNourrissons,
             Visible = GetMedicationStateVisible(state, states),
             Caption = "Gaviscon Nourrissons",
             Tooltip = GetToolTipGavisconNourrissons(state),
@@ -437,6 +449,7 @@ public class HomeController : Controller
     private static TimeProgressBar GetProgressBarMacrogol(List<MedicationState> states) {
         MedicationState? state = states.Find(s => s.DrugId == DrugId.Macrogol);
         return new TimeProgressBar {
+            DrugId = (int)DrugId.Macrogol,
             Visible = GetMedicationStateVisible(state, states),
             Caption = "Macrogol",
             Tooltip = GetToolTipMacrogol(state),
@@ -461,7 +474,7 @@ public class HomeController : Controller
     private static TimeProgressBar GetProgressBarMycostatine(List<MedicationState> states) {
         MedicationState? state = states.Find(s => s.DrugId == DrugId.Mycostatine);
         return new TimeProgressBar {
-            //DrugId = (int)DrugId.Mycostatine,
+            DrugId = (int)DrugId.Mycostatine,
             Visible = GetMedicationStateVisible(state, states),
             Caption = "Mycostatine",
             Tooltip = GetToolTipMycostatine(state),
@@ -486,7 +499,7 @@ public class HomeController : Controller
     private static TimeProgressBar GetProgressBarTardyferon(List<MedicationState> states) {
         MedicationState? state = states.Find(s => s.DrugId == DrugId.Tardyferon);
         return new TimeProgressBar {
-            //DrugId = (int)DrugId.Tardyferon,
+            DrugId = (int)DrugId.Tardyferon,
             Visible = GetMedicationStateVisible(state, states),
             Caption = "Tardyferon",
             Tooltip = GetToolTipTardyferon(state),
@@ -521,6 +534,42 @@ public class HomeController : Controller
                                                      .ToList()
                                   })
                           .ToList();
+    }
+
+    /// <summary>
+    /// Returns a mapping of DrugId → whether the drug can NOT be taken right now.
+    /// A drug is "can not" if ANY progress bar that covers it has Opinion == "no".
+    /// </summary>
+    private static Dictionary<int, bool> GetDrugCanNotBeTaken(List<Drug> drugs, List<TimeProgressBar> progressBars) {
+        var result = new Dictionary<int, bool>();
+        foreach (var drug in drugs) {
+            bool canNot = progressBars.Where(bar => IsDrugCoveredByProgressBar(drug.Id, bar.DrugId)).Any(bar => bar.Opinion == "no");
+            result[drug.Id] = canNot;
+        }
+        return result;
+    }
+
+    /// <summary>
+    /// Determines whether a DrugId is covered by a given progress bar's DrugId.
+    /// For example, the "Doliprane" bar (DrugId.Doliprane) covers all paracetamol drugs.
+    /// The "Humex" bar covers Humex, HumexJour, HumexNuit.
+    /// </summary>
+    private static bool IsDrugCoveredByProgressBar(int drugId, int? progressBarDrugId) {
+        if (progressBarDrugId == null)
+            return true; // "Tous" covers everything
+
+        switch ((DrugId)progressBarDrugId) {
+            // The "Doliprane" bar covers all paracetamol-based drugs
+            case DrugId.Doliprane:
+                return drugId is (int)DrugId.Doliprane or (int)DrugId.CoDoliprane or (int)DrugId.Humex or (int)DrugId.HumexJour
+                    or (int)DrugId.HumexNuit or (int)DrugId.AspegicNourrissons;
+            // The "Humex" bar covers Humex variants
+            case DrugId.Humex:  return drugId is (int)DrugId.Humex or (int)DrugId.HumexJour or (int)DrugId.HumexNuit;
+            // The "Smecta" bar covers Diosmectite
+            case DrugId.Smecta: return drugId is (int)DrugId.Smecta or (int)DrugId.Diosmectite;
+            // All other bars are 1:1
+            default:            return drugId == progressBarDrugId;
+        }
     }
 
     private static bool GetMedicationStateVisible(MedicationState? state, List<MedicationState> states) {
